@@ -1,0 +1,76 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f0f0;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #333;
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+.sInput {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto 30px;
+  padding: 12px 20px;
+  font-size: 16px;
+  border: 2px solid #ccc;
+  border-radius: 30px;
+  outline: none;
+}
+
+.robotTable {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  overflow-wrap: break-word;
+  background: white;
+  padding: 15px;
+  border: 1px solid #ddd;
+  text-align: center;
+  cursor: pointer;
+  width: 200px;
+}
+
+.robotAvatar {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+
+.card h2 {
+  font-size: 18px;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.card p {
+  color: #666;
+  font-size: 14px;
+}
+
+.info {
+  background: white;
+  padding: 100px 30px;
+  border: 1px solid #ddd;
+  text-align: center;
+  margin: 20px auto;
+  max-width: 800px;
+}
