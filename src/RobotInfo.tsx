@@ -9,28 +9,32 @@ function RobotInfo() {
   const [robot, setRobot] = useState<userstype>();
 
   useEffect(() => {
+    const cached = localStorage.getItem(`robot-${id}`);
     fetch(`https://dummyjson.com/users/${id}`)
       .then((res) => res.json())
       .then((data) => {
-        setRobot(data);
+        setRobot(cached ? { ...data, ...JSON.parse(cached) } : data);
       });
   }, [id]);
-///////////////////////////////////////////////////////////
- useEffect(()=>{
-  fetch(`https://dummyjson.com/users/${id}`, {
-  method: 'PUT', /* or PATCH */
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({
-    lastName: 'Owais'
-  })
-})
-.then(res => res.json())
-.then((data)=>{
-    setRobot(data);
-});
-  },[id]);
 
-////////////////////////////////////////////////////////////
+  const handleChange = (field: keyof userstype, value: string) => {
+    if (!robot) return;
+    const updated = { ...robot, [field]: value };
+    console.log("updated robot: ", updated);
+    setRobot(updated);
+    localStorage.setItem(`robot-${id}`, JSON.stringify(updated));
+
+    fetch(`https://dummyjson.com/users/${id}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ [field]: value }),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        console.log(data);
+      });
+  };
+
   return (
     <div className="info">
       <h2>
@@ -46,56 +50,48 @@ function RobotInfo() {
       >
         <div>
           <TextField
-            id="standard-read-only-input"
+            required
+            id="outlined-required"
             label="Email"
-            defaultValue={robot?.email}
-            variant="standard"
+            value={robot?.email ?? ""}
+            onChange={(e) => handleChange("email", e.target.value)}
             slotProps={{
-              input: {
-                readOnly: true,
-              },
               inputLabel: {
                 shrink: true,
               },
             }}
           />
           <TextField
-            id="standard-read-only-input"
+            required
+            id="outlined-required"
             label="Phone Number"
-            defaultValue={robot?.phone}
-            variant="standard"
+            value={robot?.phone ?? ""}
+            onChange={(e) => handleChange("phone", e.target.value)}
             slotProps={{
-              input: {
-                readOnly: true,
-              },
               inputLabel: {
                 shrink: true,
               },
             }}
           />
           <TextField
-            id="standard-read-only-input"
+            required
+            id="outlined-required"
             label="Gender"
-            defaultValue={robot?.gender}
-            variant="standard"
+            value={robot?.gender ?? ""}
+            onChange={(e) => handleChange("gender", e.target.value)}
             slotProps={{
-              input: {
-                readOnly: true,
-              },
               inputLabel: {
                 shrink: true,
               },
             }}
           />
           <TextField
-            id="standard-read-only-input"
+            required
+            id="outlined-required"
             label="Birthday"
-            defaultValue={robot?.birthDate}
-            variant="standard"
+            value={robot?.birthDate ?? ""}
+            onChange={(e) => handleChange("birthDate", e.target.value)}
             slotProps={{
-              input: {
-                readOnly: true,
-              },
               inputLabel: {
                 shrink: true,
               },
