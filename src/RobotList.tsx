@@ -1,32 +1,33 @@
 import { useState, useEffect } from "react";
-import type { userstype } from "./types";
 import "./App.css";
 import RobotCard from "./RobotCard.tsx";
-
+import { useAppSelector, useAppDispatch } from "./hooks.ts";
+import { fetchRobot } from "./RobotSlice.ts";
+import AddRobotForm from "./AddRobotForm.tsx";
 
 function RobotList() {
-  const [robot, setRobot] = useState<userstype[]>([]);
   const [searchInput, setSearchInput] = useState("");
+  const [showAddForm, setShowAddForm] = useState(false);
+  const dispatch = useAppDispatch();
+  const robots = useAppSelector((state) => state.robot.robots);
 
   useEffect(() => {
-    fetch("https://dummyjson.com/users")
-      .then((res) => res.json())
-      .then((data) => {
-        setRobot(data.users);
-      });
-  }, []);
+    dispatch(fetchRobot());
+  }, [dispatch]);
 
-  const filteredRobots = robot.filter((robot) => {
-    const fullName = `${robot.firstName}{" "} ${robot.lastName}`.toLowerCase();
+  const filteredRobots = robots.filter((robot) => {
+    const fullName = `${robot.firstName} ${robot.lastName}`.toLowerCase();
     return fullName.includes(searchInput.toLowerCase());
   });
+
   return (
     <div>
-      <h1> Robot friends </h1>
+      <h1>Robot friends</h1>
+      <button onClick={() => setShowAddForm(true)}>+ Add a new Robot</button>
 
       <input
         type="search"
-        placeholder="search robot "
+        placeholder="search robot"
         onChange={(e) => setSearchInput(e.target.value)}
         className="sInput"
       />
@@ -36,6 +37,8 @@ function RobotList() {
           <RobotCard key={robot.id} robot={robot} />
         ))}
       </div>
+
+      <AddRobotForm open={showAddForm} onClose={() => setShowAddForm(false)} />
     </div>
   );
 }
